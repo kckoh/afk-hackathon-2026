@@ -1,0 +1,4 @@
+# Progress Log
+# Format:
+# TASK <id> DONE — <one-line summary>
+# TASK <id> BLOCKED — <short reason>

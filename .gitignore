@@ -1,0 +1,32 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Ralph loop logs, locks, and preflight probes
+logs/
+.ralph.lock/
+.preflight-probe-*.txt
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node / JS / TS
+node_modules/
+dist/
+build/
+.next/
+.turbo/
+*.log
