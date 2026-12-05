@@ -4,7 +4,7 @@
 #
 # Usage:
 #   bash ralph.sh tasks/member1.md
-#   RALPH_MINUTES=60 bash ralph.sh tasks/member1.md
+#   RALPH_MINUTES=30 bash ralph.sh tasks/member1.md
 #   RALPH_MODEL="gemini-4-hydrogen-medium" RALPH_MAX_ITERS=15 bash ralph.sh tasks/member2.md
 set -uo pipefail
 
@@ -37,7 +37,7 @@ trap 'rmdir "$LOCK_DIR" 2>/dev/null || true' EXIT
 MODEL="${RALPH_MODEL:-}"               # empty = use account default model (recommended)
 MAX_ITERS="${RALPH_MAX_ITERS:-15}"
 MAX_STALLS="${RALPH_MAX_STALLS:-2}"
-MINUTES="${RALPH_MINUTES:-0}"          # 0 = no time budget
+MINUTES="${RALPH_MINUTES:-30}"          # default 30 min time budget (0 = no time budget)
 ITER_TIMEOUT_MIN=15
 MIN_ITER_MIN=3
 PROGRESS="progress.txt"

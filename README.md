@@ -39,8 +39,8 @@ git checkout -b feat/member1
 # 기본 실행 (계정 기본 모델, 최대 15회 반복)
 bash ralph.sh tasks/member1.md
 
-# 시간 예산 60분 지정 실행 (권장)
-RALPH_MINUTES=60 bash ralph.sh tasks/member1.md
+# 시간 예산 30분 지정 실행 (기본값 30분)
+RALPH_MINUTES=30 bash ralph.sh tasks/member1.md
 ```
 
 ### 4. 주기적 통합
