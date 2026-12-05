@@ -9,3 +9,4 @@ TASK member2-2 DONE — 팀원 CRUD(GET/POST/PATCH/DELETE), 데모 리셋(POST),
 TASK member2-3 DONE — 프로젝트 목록/생성(planner→assigner→저장), 상세/삭제, AI 재배정, 리밸런싱 preview/apply, 일괄 확정(Publish) API
 TASK member2-4 DONE — 태스크 생성/수정/삭제, 의존성 추가(순환·중복 409)/삭제 API
 TASK M3-1 DONE — 공용 도메인 타입(types.ts), PRD 분해/폴백/사이클 제거 엔진(planner.ts) 및 단위 테스트 구현
+TASK M3-2 DONE — 담당자 스코어링·매칭 및 근무일 기준 위상 정렬 스케줄러(assigner.ts)와 단위 테스트 구현
