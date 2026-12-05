@@ -12,3 +12,4 @@ TASK M3-1 DONE — 공용 도메인 타입(types.ts), PRD 분해/폴백/사이�
 TASK M3-2 DONE — 담당자 스코어링·매칭 및 근무일 기준 위상 정렬 스케줄러(assigner.ts)와 단위 테스트 구현
 TASK M3-3 DONE — 과부하/충돌 감지 및 REASSIGN·RESCHEDULE 리밸런싱 엔진(rebalancer.ts)과 단위 테스트 구현
 TASK M3-4 DONE — 칸반·타임라인·워크로드 히트맵 집계 함수(analytics.ts)와 단위 테스트 구현
+TASK M1-1 DONE — 앱 레이아웃·역할 전환(팀장/팀원) 네비게이션·랜딩 페이지 구현 (+ 팀장 기획 분석/검토·팀원 내 업무 화면, 모바일 대응)

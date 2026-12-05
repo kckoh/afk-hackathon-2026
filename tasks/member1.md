@@ -5,7 +5,7 @@
 
 ## 할 일 목록
 <!-- 태스크 1개 = 10분 안에 끝낼 수 있는 크기. Done when은 실행 가능한 검증 명령과 기대 출력으로 작성. -->
-- [ ] 1. 앱 레이아웃, 한국어 글로벌 네비게이션, 역할 전환기(`LEAD` ↔ `MEMBER`) 및 대시보드(`/`) 구현: `src/app/layout.tsx`, `src/app/globals.css`, `src/components/RoleContext.tsx`, `src/components/Navbar.tsx`, `src/app/page.tsx` 작성 (`docs/SPEC.md` 2, 4, 5절 준수).
+- [x] 1. 앱 레이아웃, 한국어 글로벌 네비게이션, 역할 전환기(`LEAD` ↔ `MEMBER`) 및 대시보드(`/`) 구현: `src/app/layout.tsx`, `src/app/globals.css`, `src/components/RoleContext.tsx`, `src/components/Navbar.tsx`, `src/app/page.tsx` 작성 (`docs/SPEC.md` 2, 4, 5절 준수).
       **Done when:** `test -f src/components/Navbar.tsx && test -f src/components/RoleContext.tsx && grep -q "LEAD" src/components/RoleContext.tsx && npx tsc --noEmit` exits 0.
 - [ ] 2. 기획 입력 & AI 분석 스튜디오(`/projects/new`) 구현: `src/app/projects/new/page.tsx`, `src/components/NewProjectStudio.tsx` 작성 (PRD 텍스트 붙여넣기, `.md/.txt` 드래그 앤 드롭 업로드, 샘플 기획서 프리셋 2종, 시작/마감일·참여 팀원·계획 기조 `balanced`/`speed` 선택 폼, `/api/projects` POST 연동).
       **Done when:** `test -f src/app/projects/new/page.tsx && test -f src/components/NewProjectStudio.tsx && grep -q "기획서" src/components/NewProjectStudio.tsx && npx tsc --noEmit` exits 0.
