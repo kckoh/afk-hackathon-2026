@@ -9,7 +9,7 @@
       **Done when:** `npx vitest run src/lib/planner.test.ts` exits 0.
 - [x] 2. 담당자 스코어링·매칭 및 위상 정렬 스케줄러 구현: `src/lib/assigner.ts` (직무 40점 + 기술스택 35점 + 잔여 가용률 25점 스코어링, `balanced`/`speed` planningMode 가중치, 한국어 추천 사유 생성, 근무일 기준 선후 의존성 일정 배치), `src/lib/assigner.test.ts`.
       **Done when:** `npx vitest run src/lib/assigner.test.ts` exits 0.
-- [ ] 3. 과부하·충돌 감지 및 원클릭 리밸런싱 엔진 구현: `src/lib/rebalancer.ts` (`detectProjectWarnings`, `buildRebalancePreview` — 여유 인원 재배정 `REASSIGN` 및 하위 우선순위 일정 순연 `RESCHEDULE`, `applyRebalanceProposals`), `src/lib/rebalancer.test.ts`.
+- [x] 3. 과부하·충돌 감지 및 원클릭 리밸런싱 엔진 구현: `src/lib/rebalancer.ts` (`detectProjectWarnings`, `buildRebalancePreview` — 여유 인원 재배정 `REASSIGN` 및 하위 우선순위 일정 순연 `RESCHEDULE`, `applyRebalanceProposals`), `src/lib/rebalancer.test.ts`.
       **Done when:** `npx vitest run src/lib/rebalancer.test.ts` exits 0.
 - [ ] 4. 3대 실행 뷰 데이터 집계 순수 함수 구현: `src/lib/analytics.ts` (`buildKanbanColumns`, `buildTimelineData` — 간트 바 위치 및 의존성 엣지 좌표, `buildWorkloadHeatmap` — 팀원 × 주차 부하율 및 타 프로젝트 합산), `src/lib/analytics.test.ts`.
       **Done when:** `npx vitest run src/lib/analytics.test.ts` exits 0.
