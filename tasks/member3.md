@@ -11,5 +11,5 @@
       **Done when:** `npx vitest run src/lib/assigner.test.ts` exits 0.
 - [x] 3. 과부하·충돌 감지 및 원클릭 리밸런싱 엔진 구현: `src/lib/rebalancer.ts` (`detectProjectWarnings`, `buildRebalancePreview` — 여유 인원 재배정 `REASSIGN` 및 하위 우선순위 일정 순연 `RESCHEDULE`, `applyRebalanceProposals`), `src/lib/rebalancer.test.ts`.
       **Done when:** `npx vitest run src/lib/rebalancer.test.ts` exits 0.
-- [ ] 4. 3대 실행 뷰 데이터 집계 순수 함수 구현: `src/lib/analytics.ts` (`buildKanbanColumns`, `buildTimelineData` — 간트 바 위치 및 의존성 엣지 좌표, `buildWorkloadHeatmap` — 팀원 × 주차 부하율 및 타 프로젝트 합산), `src/lib/analytics.test.ts`.
+- [x] 4. 3대 실행 뷰 데이터 집계 순수 함수 구현: `src/lib/analytics.ts` (`buildKanbanColumns`, `buildTimelineData` — 간트 바 위치 및 의존성 엣지 좌표, `buildWorkloadHeatmap` — 팀원 × 주차 부하율 및 타 프로젝트 합산), `src/lib/analytics.test.ts`.
       **Done when:** `npx vitest run src/lib/analytics.test.ts` exits 0.
