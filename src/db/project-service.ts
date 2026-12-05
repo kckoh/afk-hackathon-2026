@@ -2,7 +2,8 @@ import type { Project } from "@prisma/client";
 import { prisma } from "./client";
 import { parseConstraints, parseISODate, toISODate, type ProjectConstraints } from "./mappers";
 import { loadOtherActiveTasks, loadProjectMembers, loadProjectTasks, sumHoursByAssignee } from "./queries";
-import type { MemberDTO, TaskDTO } from "../lib/types";
+import { detectProjectWarnings } from "../lib/rebalancer";
+import type { MemberDTO, ProjectWarning, TaskDTO } from "../lib/types";
 
 /**
  * API Route 들이 공유하는 프로젝트 단위 DB 조합 로직.
@@ -42,6 +43,13 @@ export async function loadProjectContext(projectId: string): Promise<ProjectCont
   };
 }
 
+/** 프로젝트의 현재 경고 목록 (프로젝트가 없으면 빈 배열) */
+export async function loadProjectWarnings(projectId: string): Promise<ProjectWarning[]> {
+  const ctx = await loadProjectContext(projectId);
+  if (!ctx) return [];
+  return detectProjectWarnings(ctx.tasks, ctx.members, ctx.existingActiveHours, ctx.targetEndDate);
+}
+
 export function toProjectJSON(p: Project) {
   return {
     id: p.id,
@@ -55,6 +63,35 @@ export function toProjectJSON(p: Project) {
     createdAt: p.createdAt.toISOString(),
     updatedAt: p.updatedAt.toISOString(),
   };
+}
+
+/**
+ * 의존성 무결성 검사: predecessor → successor 간선을 추가하면 순환이 생기는지.
+ * (successor 에서 출발해 기존 간선을 따라 predecessor 에 도달할 수 있으면 순환)
+ * DB 저장 전 데이터 무결성 가드이며, 계획 단계의 사이클 제거는 src/lib/planner 가 담당한다.
+ */
+export function wouldCreateCycle(
+  edges: { predecessorId: string; successorId: string }[],
+  predecessorId: string,
+  successorId: string,
+): boolean {
+  if (predecessorId === successorId) return true;
+  const next = new Map<string, string[]>();
+  for (const e of edges) {
+    const list = next.get(e.predecessorId) ?? [];
+    list.push(e.successorId);
+    next.set(e.predecessorId, list);
+  }
+  const stack = [successorId];
+  const visited = new Set<string>();
+  while (stack.length > 0) {
+    const cur = stack.pop() as string;
+    if (cur === predecessorId) return true;
+    if (visited.has(cur)) continue;
+    visited.add(cur);
+    for (const n of next.get(cur) ?? []) stack.push(n);
+  }
+  return false;
 }
 
 /* ------------------------------------------------------------------ */
