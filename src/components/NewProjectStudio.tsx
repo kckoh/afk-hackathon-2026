@@ -244,7 +244,7 @@ export function NewProjectStudio() {
               const used = existingActiveHours[m.id] ?? 0;
               const checked = memberIds.includes(m.id);
               return (
-                <li key={m.id}>
+                <li key={m.id} className="min-w-0">
                   <label
                     className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 ${
                       checked ? "border-indigo-300 bg-indigo-50/50" : "border-slate-200"
