@@ -9,4 +9,6 @@ TASK member2-2 DONE — 팀원 CRUD(GET/POST/PATCH/DELETE), 데모 리셋(POST),
 TASK member2-3 DONE — 프로젝트 목록/생성(planner→assigner→저장), 상세/삭제, AI 재배정, 리밸런싱 preview/apply, 일괄 확정(Publish) API
 TASK member2-4 DONE — 태스크 생성/수정/삭제, 의존성 추가(순환·중복 409)/삭제 API
 TASK M3-1 DONE — 공용 도메인 타입(types.ts), PRD 분해/폴백/사이클 제거 엔진(planner.ts) 및 단위 테스트 구현
-TASK M4-2 DONE — scripts/smoke.mjs(서버 기동·주요 API 흐름 검증·SMOKE_OK·종료 정리), tests/ 단위+E2E 골격, README 실행 가이드(GEMINI_API_KEY 폴백 안내)
+TASK M3-2 DONE — 담당자 스코어링·매칭 및 근무일 기준 위상 정렬 스케줄러(assigner.ts)와 단위 테스트 구현
+TASK M3-3 DONE — 과부하/충돌 감지 및 REASSIGN·RESCHEDULE 리밸런싱 엔진(rebalancer.ts)과 단위 테스트 구현
+TASK M3-4 DONE — 칸반·타임라인·워크로드 히트맵 집계 함수(analytics.ts)와 단위 테스트 구현
