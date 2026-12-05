@@ -2,3 +2,5 @@
 # Format:
 # TASK <id> DONE — <one-line summary>
 # TASK <id> BLOCKED — <short reason>
+
+TASK M4-1 DONE — Next.js/Tailwind/Prisma/Vitest 초기 설정 및 의존성 설치 완료
