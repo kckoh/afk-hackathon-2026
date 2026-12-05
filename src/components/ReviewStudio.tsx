@@ -41,7 +41,31 @@ interface ProjectDetail {
   tasks: TaskDTO[];
   warnings: ProjectWarning[];
   existingActiveHours: Record<string, number>;
+  workload: { weeks: WorkloadWeek[]; cells: WorkloadCell[] };
 }
+
+/** 엔진(buildWorkloadHeatmap) 결과 중 화면에서 쓰는 필드 */
+interface WorkloadWeek {
+  key: string;
+  label: string;
+}
+interface WorkloadCell {
+  memberId: string;
+  weekKey: string;
+  projectHours: number;
+  otherProjectHours: number;
+  capacityHours: number;
+  utilization: number;
+  level: "IDLE" | "OPTIMAL" | "WARNING" | "OVERLOAD";
+  levelLabel: string;
+}
+
+const LEVEL_STYLES: Record<WorkloadCell["level"], string> = {
+  IDLE: "bg-slate-100 text-slate-500",
+  OPTIMAL: "bg-emerald-100 text-emerald-700",
+  WARNING: "bg-amber-100 text-amber-800",
+  OVERLOAD: "bg-rose-500 text-white",
+};
 
 type TaskPatch = Partial<Pick<TaskDTO, "assigneeId" | "estimatedHours" | "priority" | "locked" | "status">>;
 
@@ -106,6 +130,7 @@ export function ReviewStudio({ projectId }: { projectId: string }) {
             }
           : prev,
       );
+      void load(); // 주차별 부하(엔진 계산) 갱신
     });
 
   const deleteTask = (taskId: string) =>
@@ -151,14 +176,16 @@ export function ReviewStudio({ projectId }: { projectId: string }) {
       setNotice(`${data.publishedCount}개 업무를 확정했습니다. 이제 팀원 화면에서 바로 확인할 수 있습니다.`);
     });
 
-  // 화면 표시용: 이 프로젝트 안 팀원별 배정 공수
+  // 팀원별 주차 부하: 엔진(buildWorkloadHeatmap)이 계산한 값을 그대로 표시
   const memberLoad = useMemo(() => {
     if (!detail) return [];
+    const cells = detail.workload?.cells ?? [];
     return detail.members.map((m) => {
-      const hours = detail.tasks
-        .filter((t) => t.assigneeId === m.id && t.status !== "DONE")
-        .reduce((s, t) => s + t.estimatedHours, 0);
-      return { member: m, hours, existing: detail.existingActiveHours[m.id] ?? 0 };
+      const byWeek = detail.workload?.weeks.map((w) => cells.find((c) => c.memberId === m.id && c.weekKey === w.key)) ?? [];
+      const mine = byWeek.filter((c): c is WorkloadCell => !!c);
+      const peak = mine.reduce<WorkloadCell | null>((p, c) => (!p || c.utilization > p.utilization ? c : p), null);
+      const projectHours = mine.reduce((sum, c) => sum + c.projectHours, 0);
+      return { member: m, byWeek, peak, projectHours };
     });
   }, [detail]);
 
@@ -303,33 +330,57 @@ export function ReviewStudio({ projectId }: { projectId: string }) {
         </section>
       )}
 
-      {/* 팀원 부하 */}
+      {/* 팀원 부하 (주차별) */}
       <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <h2 className="text-sm font-bold text-slate-900">팀원별 배정 현황</h2>
-        <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
-          {memberLoad.map(({ member, hours, existing }) => {
-            const total = hours + existing;
-            const pct = Math.round((total / Math.max(1, member.weeklyCapacityHours)) * 100);
-            return (
-              <li key={member.id} className="text-xs">
-                <div className="flex justify-between">
-                  <span className="font-semibold text-slate-800">
-                    {member.name} <span className="font-normal text-slate-500">{ROLE_LABELS[member.role]}</span>
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-sm font-bold text-slate-900">팀원별 주차 부하</h2>
+          <span className="text-[11px] text-slate-400">주간 가용시간 대비 · 타 프로젝트 포함</span>
+        </div>
+        <ul className="mt-3 space-y-2.5">
+          {memberLoad.map(({ member, byWeek, peak, projectHours }) => (
+            <li key={member.id} className="text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-slate-800">
+                  {member.name} <span className="font-normal text-slate-500">{ROLE_LABELS[member.role]}</span>
+                </span>
+                <span className="text-slate-500">
+                  이 프로젝트 {projectHours}h
+                  {peak && (
+                    <b className={`ml-1.5 rounded px-1.5 py-0.5 ${LEVEL_STYLES[peak.level]}`}>
+                      최대 {peak.utilization}% {peak.levelLabel}
+                    </b>
+                  )}
+                </span>
+              </div>
+              <div className="mt-1 flex gap-1">
+                {byWeek.map((c, i) => (
+                  <span
+                    key={detail.workload.weeks[i]?.key ?? i}
+                    title={
+                      c
+                        ? `${detail.workload.weeks[i]?.label}: ${c.projectHours + c.otherProjectHours}h / ${c.capacityHours}h (${c.levelLabel})`
+                        : undefined
+                    }
+                    className={`h-5 flex-1 rounded text-center text-[10px] leading-5 ${
+                      c ? LEVEL_STYLES[c.level] : "bg-slate-50"
+                    }`}
+                  >
+                    {c && c.utilization > 0 ? `${c.utilization}%` : ""}
                   </span>
-                  <span className={pct > 100 ? "font-bold text-rose-600" : "text-slate-500"}>
-                    {hours}h{existing ? ` + 기존 ${existing}h` : ""} / 주 {member.weeklyCapacityHours}h
-                  </span>
-                </div>
-                <div className="mt-1 h-1.5 rounded-full bg-slate-100">
-                  <div
-                    className={`h-1.5 rounded-full ${pct > 100 ? "bg-rose-500" : pct > 80 ? "bg-amber-500" : "bg-emerald-500"}`}
-                    style={{ width: `${Math.min(100, pct)}%` }}
-                  />
-                </div>
-              </li>
-            );
-          })}
+                ))}
+              </div>
+            </li>
+          ))}
         </ul>
+        {detail.workload?.weeks.length > 0 && (
+          <div className="mt-1 flex gap-1 text-[10px] text-slate-400">
+            {detail.workload.weeks.map((w) => (
+              <span key={w.key} className="flex-1 truncate text-center">
+                {w.label.split(" ")[0]}
+              </span>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* WBS */}

@@ -2,9 +2,11 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { GenerationMode, ProjectStatus } from "../lib/types";
 import { useRole } from "./RoleContext";
-import { PROJECT_STATUS_LABELS, apiFetch, formatShortDate } from "./ui-helpers";
+import { SAMPLE_PRDS, type SamplePrd } from "./sample-prds";
+import { PROJECT_STATUS_LABELS, apiFetch, formatShortDate, todayISO } from "./ui-helpers";
 
 interface ProjectSummary {
   id: string;
@@ -28,7 +30,9 @@ const STATUS_BADGE: Record<ProjectStatus, string> = {
 };
 
 export function LeadProjectList() {
-  const { refreshContext } = useRole();
+  const router = useRouter();
+  const { members, refreshContext } = useRole();
+  const [creatingSample, setCreatingSample] = useState<string | null>(null);
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -64,6 +68,29 @@ export function LeadProjectList() {
     }
   };
 
+  // 샘플 기획서로 초안 프로젝트를 바로 만들어 검토 화면으로 이동
+  const startWithSample = async (sample: SamplePrd) => {
+    setCreatingSample(sample.label);
+    setError(null);
+    try {
+      const data = await apiFetch<{ project: { id: string } }>("/api/projects", {
+        method: "POST",
+        body: JSON.stringify({
+          title: sample.title,
+          prdText: sample.text,
+          startDate: todayISO(1),
+          targetEndDate: todayISO(22),
+          memberIds: members.map((m) => m.id),
+          planningMode: "balanced",
+        }),
+      });
+      router.push(`/projects/${data.project.id}/review`);
+    } catch (e) {
+      setError((e as Error).message);
+      setCreatingSample(null);
+    }
+  };
+
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -94,6 +121,32 @@ export function LeadProjectList() {
       {error && (
         <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>
       )}
+
+      {/* 샘플 기획서로 바로 체험 */}
+      <section className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50 to-violet-50 p-4">
+        <h2 className="text-sm font-bold text-slate-900">샘플 기획서로 바로 체험하기</h2>
+        <p className="mt-1 text-xs text-slate-600">
+          버튼 한 번으로 AI가 샘플 기획서를 분할·배정한 초안을 만들고 검토 화면으로 이동합니다.
+        </p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          {SAMPLE_PRDS.map((sample) => (
+            <button
+              key={sample.label}
+              type="button"
+              onClick={() => void startWithSample(sample)}
+              disabled={creatingSample !== null || members.length === 0}
+              className="rounded-xl border border-indigo-200 bg-white px-3 py-3 text-left transition hover:border-indigo-400 disabled:opacity-50"
+            >
+              <span className="block text-sm font-bold text-indigo-700">
+                {creatingSample === sample.label ? "AI가 분석하는 중..." : `📄 ${sample.label}`}
+              </span>
+              <span className="mt-0.5 block text-[11px] text-slate-500">
+                전체 팀원 {members.length}명 · 3주 일정 · 균형 배정
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
 
       {loading ? (
         <p className="py-10 text-center text-sm text-slate-400">프로젝트를 불러오는 중...</p>

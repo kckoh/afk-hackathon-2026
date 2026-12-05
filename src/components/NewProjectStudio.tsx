@@ -4,50 +4,8 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { PlanningMode } from "../lib/types";
 import { useRole } from "./RoleContext";
+import { SAMPLE_PRDS } from "./sample-prds";
 import { ROLE_LABELS, apiFetch, todayISO } from "./ui-helpers";
-
-const SAMPLE_PRDS: { label: string; title: string; text: string }[] = [
-  {
-    label: "AI 회의록 요약 서비스",
-    title: "사내 AI 회의록 요약 서비스 v1",
-    text: `# 사내 AI 회의록 요약 서비스 v1
-
-## 개요
-회의 녹음 파일을 올리면 자동으로 텍스트로 변환하고, 핵심 결정 사항과 액션 아이템을 요약해 슬랙으로 공유한다.
-
-## 주요 기능
-- 사내 SSO 로그인 및 팀별 워크스페이스
-- 회의 녹음 파일(mp3, m4a) 업로드 및 진행률 표시
-- 음성 → 텍스트 변환(STT) 배치 파이프라인
-- LLM 기반 요약: 결정 사항, 액션 아이템, 담당자 추출
-- 회의록 목록·검색·상세 화면 (모바일 대응)
-- 슬랙 채널 자동 공유 연동
-
-## 비기능 요구사항
-- 1시간 회의 기준 5분 내 요약 완료
-- 개인정보 마스킹, 접근 권한 관리
-- 운영 모니터링 및 무중단 배포`,
-  },
-  {
-    label: "커머스 쿠폰 · 포인트 개편",
-    title: "커머스 쿠폰·포인트 시스템 개편",
-    text: `# 커머스 쿠폰·포인트 시스템 개편
-
-## 배경
-쿠폰 발급이 수작업이라 마케팅 캠페인 대응이 느리고, 포인트 적립 오류 CS가 많다.
-
-## 요구사항
-- 관리자 쿠폰 캠페인 생성 화면 (조건: 대상 등급, 기간, 할인율)
-- 쿠폰 자동 발급 API 및 중복 발급 방지
-- 결제 시 쿠폰·포인트 동시 적용 계산 로직
-- 마이페이지 쿠폰함·포인트 내역 UI 리뉴얼
-- 포인트 적립/소멸 배치 및 정합성 검증
-- 부하 테스트와 단계적 배포(카나리)
-
-## 일정
-4주 내 오픈, 2주 차에 내부 QA 시작`,
-  },
-];
 
 export function NewProjectStudio() {
   const router = useRouter();
