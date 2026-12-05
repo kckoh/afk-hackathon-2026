@@ -5,7 +5,7 @@
 
 ## 할 일 목록
 <!-- 태스크 1개 = 10분 안에 끝낼 수 있는 크기. Done when은 실행 가능한 검증 명령과 기대 출력으로 작성. -->
-- [ ] 1. Next.js(App Router + TypeScript) + Tailwind CSS + Prisma(SQLite) + Vitest 초기 프로젝트 설정 및 스크립트(`dev`, `build`, `start`, `lint`, `test`, `db:push`, `db:seed`) 구성 (`package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `vitest.config.ts`).
+- [x] 1. Next.js(App Router + TypeScript) + Tailwind CSS + Prisma(SQLite) + Vitest 초기 프로젝트 설정 및 스크립트(`dev`, `build`, `start`, `lint`, `test`, `db:push`, `db:seed`) 구성 (`package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `vitest.config.ts`).
       **Done when:** `test -f package.json && test -f tsconfig.json && test -f vitest.config.ts && node -e "const p=require('./package.json'); if(!p.dependencies.next||!p.devDependencies.vitest) process.exit(1)"` exits 0.
 - [ ] 2. 통합 스모크 테스트 스크립트(`scripts/smoke.mjs`) 및 API/E2E 검증 테스트(`tests/`) 골격, 프로젝트 실행 가이드(`README.md`) 작성 (`GEMINI_API_KEY` 미설정 시 폴백 모드 실행 안내 포함).
       **Done when:** `test -f scripts/smoke.mjs && test -d tests && grep -q "GEMINI_API_KEY" README.md` exits 0.
