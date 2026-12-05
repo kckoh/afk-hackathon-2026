@@ -30,3 +30,8 @@ build/
 .next/
 .turbo/
 *.log
+
+# Local SQLite database
+data/
+*.db
+*.db-journal
