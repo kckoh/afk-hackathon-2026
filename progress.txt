@@ -5,3 +5,4 @@
 
 TASK M4-1 DONE — Next.js/Tailwind/Prisma/Vitest 초기 설정 및 의존성 설치 완료
 TASK member2-1 DONE — Prisma SQLite 스키마(6모델+Task.locked), PrismaClient 싱글톤, 데모 시드(팀원 7명·ACTIVE 샘플 프로젝트·resetDemoData)
+TASK member2-2 DONE — 팀원 CRUD(GET/POST/PATCH/DELETE), 데모 리셋(POST), Gemini 상태(GET) API + 공용 에러/검증 헬퍼
